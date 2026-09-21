@@ -67,7 +67,8 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const headersList = await headers();
-  const requestUrl = headersList.get("next-url") ?? "";
+  const requestUrl = headersList.get("x-champagne-pathname") ?? headersList.get("next-url") ?? "";
+  const isBellhopPreview = requestUrl === "/preview/bellhop-study";
   const isPublicPage = !requestUrl.startsWith("/champagne/");
   const isHeroEnabled = isBrandHeroEnabled();
   const pathname = (requestUrl.split("?")[0] || "/") || "/";
@@ -117,27 +118,35 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         className="min-h-screen antialiased"
         style={champagneCriticalPaintDocumentStyle}
       >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchemaGraph) }}
-        />
-        <div className="flex min-h-screen flex-col">
-          <div className="sticky top-0 z-50">
-            <Header />
-          </div>
-          <main className="flex-1 px-6 py-10">
-            {isPublicPage && isHeroEnabled && (
-              <HeroMount
-                mode={mode}
-                treatmentSlug={treatmentSlug}
-                pageCategory={pageCategory}
-              />
-            )}
-            {children}
-          </main>
-          <Footer />
-        </div>
-        <ConciergeLayer />
+        {!isBellhopPreview && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchemaGraph) }}
+          />
+        )}
+        {isBellhopPreview ? (
+          children
+        ) : (
+          <>
+            <div className="flex min-h-screen flex-col">
+              <div className="sticky top-0 z-50">
+                <Header />
+              </div>
+              <main className="flex-1 px-6 py-10">
+                {isPublicPage && isHeroEnabled && (
+                  <HeroMount
+                    mode={mode}
+                    treatmentSlug={treatmentSlug}
+                    pageCategory={pageCategory}
+                  />
+                )}
+                {children}
+              </main>
+              <Footer />
+            </div>
+            <ConciergeLayer />
+          </>
+        )}
       </body>
     </html>
   );

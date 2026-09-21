@@ -103,8 +103,8 @@
 .place { min-height: 220vh; background: var(--brand-teal); }
 .placeSticky { position: sticky; top: 0; display: grid; grid-template-columns: 1.2fr .8fr; min-height: 100vh; overflow: hidden; }
 .placeImage { min-height: 100vh; background: url('/assets/champagne/waves/waves-bg-1920.webp') center / cover; transform: scale(calc(.72 + var(--scene-progress) * .58)) rotate(calc((var(--scene-progress) - .5) * 5deg)); clip-path: circle(calc(24% + var(--scene-progress) * 56%) at 50% 50%); }
-.placeCopy { display: flex; flex-direction: column; justify-content: center; padding: 100px clamp(30px, 5vw, 80px); background: var(--brand-teal); color: var(--surface-0); }
-.placeCopy .sceneCount { color: var(--brand-gold); }
+.placeCopy { display: flex; flex-direction: column; justify-content: center; padding: 100px clamp(30px, 5vw, 80px); background: var(--brand-teal); color: var(--text-porcelain-high); }
+.placeCopy .sceneCount { color: var(--text-porcelain-high); }
 .place h2 { font-size: clamp(58px, 8vw, 118px); }
 .placeCopy > p:last-child { max-width: 470px; margin-top: 40px; font-size: clamp(17px, 1.7vw, 22px); line-height: 1.55; }
 

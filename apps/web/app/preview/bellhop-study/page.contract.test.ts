@@ -10,4 +10,9 @@ describe("Bellhop scroll study route", () => {
   it("identifies the real practice rather than the repository name", () => {
     expect(metadata.title).toContain("St Mary's House Dental Care");
   });
+
+  it("describes the route as a non-production concept rather than authenticated content", () => {
+    expect(metadata.description).toContain("non-production interaction concept");
+    expect(metadata.description).not.toContain("private");
+  });
 });

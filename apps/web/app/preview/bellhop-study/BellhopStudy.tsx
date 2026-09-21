@@ -84,7 +84,7 @@ export function BellhopStudy() {
             <small>Dental Care</small>
           </span>
         </Link>
-        <span className={styles.previewLabel}>Scroll study · private preview</span>
+        <span className={styles.previewLabel}>Scroll study · non-production concept</span>
         <Link className={styles.headerAction} href="/contact">
           Contact <span aria-hidden="true">↗</span>
         </Link>
